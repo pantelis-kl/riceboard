@@ -4,7 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 //import image
 import Image from "next/image";
-import image404 from "@/public/404image-removebg-preview.png";
+import image404 from "@/public/image404.svg";
 
 export default function NotFound() {
   return (
