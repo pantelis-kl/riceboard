@@ -51,10 +51,15 @@ export default function SignUp() {
               <input
                 id="full_name"
                 name="full_name"
+                defaultValue={state.values?.full_name}
                 type="text"
                 autoComplete="name"
                 placeholder="John Doe"
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-(--border-color) bg-(--bg-primary) text-sm text-(--text-primary) placeholder:text-(--text-secondary)/50 focus:outline-none focus:border-(--accent-primary) transition-colors"
+                className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl border bg-(--bg-primary) text-sm text-(--text-primary) placeholder:text-(--text-secondary)/50 focus:outline-none transition-colors ${
+                  state.errors.full_name
+                    ? "border-red-500/60 focus:border-red-500"
+                    : "border-(--border-color) focus:border-(--accent-primary)"
+                }`}
               />
             </div>
             {state.errors.full_name && (
@@ -79,10 +84,15 @@ export default function SignUp() {
               <input
                 id="email"
                 name="email"
+                defaultValue={state.values?.email}
                 type="email"
                 autoComplete="email"
                 placeholder="you@example.com"
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-(--border-color) bg-(--bg-primary) text-sm text-(--text-primary) placeholder:text-(--text-secondary)/50 focus:outline-none focus:border-(--accent-primary) transition-colors"
+                className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl border bg-(--bg-primary) text-sm text-(--text-primary) placeholder:text-(--text-secondary)/50 focus:outline-none transition-colors ${
+                  state.errors.email
+                    ? "border-red-500/60 focus:border-red-500"
+                    : "border-(--border-color) focus:border-(--accent-primary)"
+                }`}
               />
             </div>
              {state.errors.email && (
@@ -111,7 +121,11 @@ export default function SignUp() {
                 autoComplete="new-password"
                 placeholder="Your password"
                 onChange={e=>setPasswordText(e.target.value)}
-                className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-(--border-color) bg-(--bg-primary) text-sm text-(--text-primary) placeholder:text-(--text-secondary)/50 focus:outline-none focus:border-(--accent-primary) transition-colors"
+                className={`w-full pl-10 pr-10 py-2.5 rounded-xl border bg-(--bg-primary) text-sm text-(--text-primary) placeholder:text-(--text-secondary)/50 focus:outline-none transition-colors ${
+                  state.errors.password
+                    ? "border-red-500/60 focus:border-red-500"
+                    : "border-(--border-color) focus:border-(--accent-primary)"
+                }`}
               />
               <TogglePassword open={open} setOpen={setOpen} />
             </div>
@@ -140,7 +154,11 @@ export default function SignUp() {
                 type={openConfirm ? "text" : "password"}
                 autoComplete="new-password"
                 placeholder="Confirm your password"
-                className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-(--border-color) bg-(--bg-primary) text-sm text-(--text-primary) placeholder:text-(--text-secondary)/50 focus:outline-none focus:border-(--accent-primary) transition-colors"
+                className={`w-full pl-10 pr-10 py-2.5 rounded-xl border bg-(--bg-primary) text-sm text-(--text-primary) placeholder:text-(--text-secondary)/50 focus:outline-none transition-colors ${
+                  state.errors.confirm_password
+                    ? "border-red-500/60 focus:border-red-500"
+                    : "border-(--border-color) focus:border-(--accent-primary)"
+                }`}
               />
               <TogglePassword open={openConfirm} setOpen={setOpenConfirm} />
             </div>
