@@ -4,6 +4,10 @@ import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 
 type ActionState={
+    values?:{
+        full_name?:string,
+        email?:string
+    },
     errors:{
         full_name?:string,
         email?:string,
@@ -55,10 +59,11 @@ export async function signUp(prevState:ActionState,formData:FormData):Promise<Ac
     if(!full_name) errors.full_name="Please enter your full name";
     if(!email) errors.email="Please enter your email";
     else if(!emailRegex.test(email)) errors.email="Please enter a valid email";
-    if(!confirm_password) errors.confirm_password="Please confirm your password";
-    if(validatePassword(password)) errors.password=validatePassword(password);
+    const passwordError=validatePassword(password)
+    if(passwordError) errors.password=passwordError;
+    else if(!confirm_password) errors.confirm_password="Please confirm your password";
     else if(password!==confirm_password) errors.confirm_password="Passwords do not match";
-    if(Object.keys(errors).length>0) return {errors}
+    if(Object.keys(errors).length>0) return {errors,values:{full_name,email}}
 
     const supabase=await createClient();
     const {error:signUpError}=await supabase.auth.signUp({
@@ -68,6 +73,6 @@ export async function signUp(prevState:ActionState,formData:FormData):Promise<Ac
             data:{full_name}
         }
     });
-    if(signUpError) return {errors:{form:signUpError.message}};
+    if(signUpError) return {errors:{form:signUpError.message},values:{full_name,email}};
     redirect('/success');
 }
