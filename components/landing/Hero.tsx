@@ -83,8 +83,7 @@ export default function Hero() {
             data-hero-item
             className="max-w-xl text-base leading-7 text-(--text-secondary) sm:text-lg"
           >
-            Upload your feature list, score it together live with RICE,
-            and see where the whole team agrees.
+           Turn messy feature lists into a clear roadmap. Score together with RICE while AI highlights where your team aligns—and what to ship first.
           </p>
 
           <div data-hero-item>
@@ -94,21 +93,6 @@ export default function Hero() {
           <div data-hero-item>
             <PrimaryCta className="mt-3" />
           </div>
-
-          <p data-hero-item className="flex items-center gap-2 text-xs text-(--text-secondary)">
-            <span className="flex -space-x-1.5" aria-hidden="true">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-(--bg-primary) bg-(--landing-accent-fill) text-[9px] font-bold text-(--landing-on-accent)">
-                A
-              </span>
-              <span className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-(--bg-primary) bg-slate-500 text-[9px] font-bold text-white">
-                M
-              </span>
-              <span className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-(--bg-primary) bg-(--landing-accent-warm) text-[9px] font-bold text-(--landing-on-accent)">
-                J
-              </span>
-            </span>
-            Built for teams that ship with intent
-          </p>
         </div>
 
         <div
