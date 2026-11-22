@@ -1,6 +1,7 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 type ActionState={
@@ -14,7 +15,8 @@ type ActionState={
         password?:string,
         confirm_password?:string,
         form?:string,
-    }
+    },
+    success?:boolean
 }
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -46,7 +48,7 @@ export async function signIn(prevState:ActionState,formData:FormData):Promise<Ac
         signInError.message
         return {errors:{form:message}}
     }
-    redirect('/success');
+    redirect('/dashboard');
 }
 
 export async function signUp(prevState:ActionState,formData:FormData):Promise<ActionState>{
@@ -74,5 +76,22 @@ export async function signUp(prevState:ActionState,formData:FormData):Promise<Ac
         }
     });
     if(signUpError) return {errors:{form:signUpError.message},values:{full_name,email}};
-    redirect('/success');
+    redirect('/confirm-email');
+}
+
+export async function forgotPassword(prevState:ActionState,formData:FormData):Promise<ActionState>{
+    const email=(formData.get("email") as string)?.trim().toLocaleLowerCase() ?? "";
+    const errors:ActionState['errors']={};
+
+    if(!email) errors.email="Please enter your email";
+    else if(!emailRegex.test(email)) errors.email="Please enter a valid email";
+    if(Object.keys(errors).length>0) return {values:{email},errors,success:false}
+
+    const origin=(await headers()).get("origin") ?? process.env.NEXT_PUBLIC_SITE_URL;
+    const supabase=await createClient();
+    const {error:passwordError}=await supabase.auth.resetPasswordForEmail(email,{
+        redirectTo:`${origin}/auth/confirm?next=/reset-password`
+    });
+    if(passwordError) return {values:{email},errors:{form:passwordError.message},success:false};
+    return {errors,success:true}
 }
