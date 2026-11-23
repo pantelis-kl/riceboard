@@ -38,6 +38,7 @@ export default function SignUp() {
         </h1>
         <form className="flex flex-col gap-4 w-full text-left" noValidate
         action={formAction}
+        onReset={()=>setPasswordText("")}
         >
           <div className="flex flex-col gap-1.5 w-full">
             <label
