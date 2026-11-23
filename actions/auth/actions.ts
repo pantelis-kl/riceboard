@@ -95,3 +95,22 @@ export async function forgotPassword(prevState:ActionState,formData:FormData):Pr
     if(passwordError) return {values:{email},errors:{form:passwordError.message},success:false};
     return {errors,success:true}
 }
+
+export async function resetPassword(prevState:ActionState,formData:FormData):Promise<ActionState>{
+    const password=(formData.get("password") as string) ?? "";
+    const confirm_password=(formData.get("confirm_password") as string) ?? "";
+    const errors:ActionState['errors']={};
+    const passwordError=validatePassword(password);
+    if(passwordError) errors.password=passwordError;
+    else if(!confirm_password) errors.confirm_password="Please confirm your password";
+    else if(password!==confirm_password) errors.confirm_password="Passwords do not match";
+    if(Object.keys(errors).length>0) return {errors,success:false}
+
+    const supabase=await createClient();
+    const {data:{user},error:userError}=await supabase.auth.getUser();
+    if(userError || !user || user.is_anonymous) redirect('/forgot-password?error=expired');
+
+    const {error:resetError}=await supabase.auth.updateUser({password});
+    if(resetError) return {errors:{form:resetError.message},success:false};
+    redirect('/dashboard');
+}
