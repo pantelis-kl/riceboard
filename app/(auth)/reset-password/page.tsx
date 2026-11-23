@@ -21,7 +21,6 @@ export const metadata: Metadata = {
 };
 
 async function ResetPasswordGate() {
-  await new Promise((resolve) => setTimeout(resolve, 2000));
   const supabase = await createClient();
   const {
     data: { user },
