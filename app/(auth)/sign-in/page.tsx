@@ -3,10 +3,13 @@
 import Logo from "@/components/ui/Logo";
 import TogglePassword from "@/components/ui/TogglePassword";
 import SubmitButton from "@/components/ui/SubmitButton";
+import OAuthButton from "@/components/ui/OAuthButton";
 //import link
 import Link from "next/link";
 //import icons
-import { Mail, Lock, Loader2, ArrowLeft, AlertCircle } from "lucide-react";
+import { Mail, Lock, ArrowLeft, AlertCircle } from "lucide-react";
+import { FcGoogle } from "react-icons/fc";
+import { GrGithub } from "react-icons/gr";
 //import hooks
 import { useActionState, useState } from "react";
 //import server actions
@@ -120,6 +123,17 @@ export default function SignIn() {
             Sign Up
           </Link>
         </p>
+      </div>
+      <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-3 w-full">
+          <div className="h-px flex-1 bg-(--border-color)" />
+          <span className="text-[11px] font-medium uppercase tracking-wider text-(--text-secondary)">
+            or
+          </span>
+          <div className="h-px flex-1 bg-(--border-color)" />
+        </div>
+        <OAuthButton provider="google" Icon={FcGoogle} label="Google"/>
+        <OAuthButton provider="github" Icon={GrGithub} label="Github"/>
       </div>
     </div>
   );
