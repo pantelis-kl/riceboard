@@ -27,7 +27,6 @@ async function ForgotPasswordGate({
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
-  await new Promise((r) => setTimeout(r, 2000));
   const { error } = await searchParams;
 
   return <ForgotPasswordForm urlError={error} />;
