@@ -14,6 +14,8 @@
     --quad-major: rgb(59, 130, 246);
     --quad-fill: rgb(148, 163, 184);
     --quad-rec: rgb(239, 68, 68);
+    --skeleton-base: #e5e7eb;
+    --skeleton-highlight: #f3f4f6;
   }
 
   .dark {
@@ -29,6 +31,8 @@
     --quad-major: rgb(96, 165, 250);
     --quad-fill: rgb(148, 163, 184);
     --quad-rec: rgb(248, 113, 113);
+    --skeleton-base: #1b2926;
+    --skeleton-highlight: #253834;
   }
 
   * {
