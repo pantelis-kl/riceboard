@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-type ActionState={
+export type ActionState={
     values?:{
         full_name?:string,
         email?:string
@@ -115,4 +115,15 @@ export async function resetPassword(prevState:ActionState,formData:FormData):Pro
     const {error:resetError}=await supabase.auth.updateUser({password});
     if(resetError) return {errors:{form:resetError.message},success:false};
     redirect('/dashboard');
+}
+
+export async function signInWithOauth(provider:"google" | "github"){
+    const supabase=await createClient();
+    const origin = (await headers()).get("origin");
+    const {data,error:oauthError}=await supabase.auth.signInWithOAuth({provider,
+        options:{redirectTo:`${origin}/auth/confirm?next=/dashboard`}
+    });
+
+    if(oauthError) redirect('/error');
+    redirect(data.url);
 }
