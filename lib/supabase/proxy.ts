@@ -31,10 +31,17 @@ export async function updateSession(request: NextRequest) {
     (p) => pathname === p || pathname.startsWith(p + "/")
   );
 
-  if (isProtected && (!user || user.is_anonymous)) {
+  if (isProtected && (!user || user.is_anonymous === true)) {
     const url = request.nextUrl.clone();
-    url.pathname = "/sign-in";
-    url.searchParams.set("next", pathname);
+
+    if (pathname === "/reset-password" || pathname.startsWith("/reset-password/")) {
+      url.pathname = "/forgot-password";
+      url.searchParams.set("error", "expired");
+    } else {
+      url.pathname = "/sign-in";
+      url.searchParams.set("next", pathname);
+    }
+
     return NextResponse.redirect(url);
   }
 
