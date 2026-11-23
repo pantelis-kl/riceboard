@@ -68,15 +68,17 @@ export async function signUp(prevState:ActionState,formData:FormData):Promise<Ac
     if(Object.keys(errors).length>0) return {errors,values:{full_name,email}}
 
     const supabase=await createClient();
+    const origin=(await headers()).get("origin") ?? process.env.NEXT_PUBLIC_SITE_URL;
     const {error:signUpError}=await supabase.auth.signUp({
         email,
         password,
         options:{
-            data:{full_name}
+            data:{full_name},
+            emailRedirectTo:`${origin}/auth/confirm?next=/dashboard`
         }
     });
     if(signUpError) return {errors:{form:signUpError.message},values:{full_name,email}};
-    redirect('/confirm-email');
+    redirect(`/confirm-email?email=${encodeURIComponent(email)}`);
 }
 
 export async function forgotPassword(prevState:ActionState,formData:FormData):Promise<ActionState>{
