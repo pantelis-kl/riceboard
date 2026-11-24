@@ -65,7 +65,7 @@ export async function signUp(prevState:ActionState,formData:FormData):Promise<Ac
     if(passwordError) errors.password=passwordError;
     else if(!confirm_password) errors.confirm_password="Please confirm your password";
     else if(password!==confirm_password) errors.confirm_password="Passwords do not match";
-    if(Object.keys(errors).length>0) return {errors,values:{full_name,email}}
+    if(Object.keys(errors).length>0) return {errors,values:{full_name,email},success:false}
 
     const supabase=await createClient();
     const origin=(await headers()).get("origin") ?? process.env.NEXT_PUBLIC_SITE_URL;
@@ -77,7 +77,7 @@ export async function signUp(prevState:ActionState,formData:FormData):Promise<Ac
             emailRedirectTo:`${origin}/auth/confirm?next=/dashboard`
         }
     });
-    if(signUpError) return {errors:{form:signUpError.message},values:{full_name,email}};
+    if(signUpError) return {errors:{form:signUpError.message},values:{full_name,email},success:false};
     redirect(`/confirm-email?email=${encodeURIComponent(email)}`);
 }
 
