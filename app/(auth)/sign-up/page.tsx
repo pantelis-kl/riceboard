@@ -8,7 +8,7 @@ import Link from "next/link";
 //import suspense
 import { Suspense } from "react";
 
-async function SignUpPort({searchParams}:{searchParams:Promise<{error?:string}>}){
+async function SignUpGate({searchParams}:{searchParams:Promise<{error?:string}>}){
     const {error}=await searchParams;
 
     return(
@@ -31,7 +31,7 @@ export default function SignUp({searchParams}:{searchParams:Promise<{error?:stri
         <Logo />
       </div>
       <Suspense fallback={<Loading />}>
-        <SignUpPort searchParams={searchParams}/>
+        <SignUpGate searchParams={searchParams}/>
       </Suspense>
     </div>
   );
