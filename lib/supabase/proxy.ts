@@ -1,7 +1,17 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PROTECTED = ["/dashboard","/reset-password"];
+const PROTECTED = ["/dashboard", "/reset-password"];
+
+function matches(pathname: string, routes: string[]) {
+  return routes.some((p) => pathname === p || pathname.startsWith(p + "/"));
+}
+
+function redirectWithCookies(url: URL, from: NextResponse) {
+  const res = NextResponse.redirect(url);
+  from.cookies.getAll().forEach((cookie) => res.cookies.set(cookie));
+  return res;
+}
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -13,7 +23,9 @@ export async function updateSession(request: NextRequest) {
       cookies: {
         getAll: () => request.cookies.getAll(),
         setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+          cookiesToSet.forEach(({ name, value }) =>
+            request.cookies.set(name, value)
+          );
           response = NextResponse.next({ request });
           cookiesToSet.forEach(({ name, value, options }) =>
             response.cookies.set(name, value, options)
@@ -25,16 +37,15 @@ export async function updateSession(request: NextRequest) {
 
   const { data } = await supabase.auth.getClaims();
   const user = data?.claims;
+  const isAuthenticated = Boolean(user && user.is_anonymous !== true);
 
   const { pathname } = request.nextUrl;
-  const isProtected = PROTECTED.some(
-    (p) => pathname === p || pathname.startsWith(p + "/")
-  );
 
-  if (isProtected && (!user || user.is_anonymous === true)) {
+  if (matches(pathname, PROTECTED) && !isAuthenticated) {
     const url = request.nextUrl.clone();
+    url.search = "";
 
-    if (pathname === "/reset-password" || pathname.startsWith("/reset-password/")) {
+    if (matches(pathname, ["/reset-password"])) {
       url.pathname = "/forgot-password";
       url.searchParams.set("error", "expired");
     } else {
@@ -42,7 +53,7 @@ export async function updateSession(request: NextRequest) {
       url.searchParams.set("next", pathname);
     }
 
-    return NextResponse.redirect(url);
+    return redirectWithCookies(url, response);
   }
 
   return response;
