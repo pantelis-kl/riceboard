@@ -36,6 +36,9 @@ export async function GET(request: NextRequest) {
   if (next === "/reset-password" || type === "recovery") {
     redirect("/forgot-password?error=expired");
   }
+  if (type === "signup" || type === "email") {
+  redirect("/sign-up?error=confirm");
+}
 
   redirect("/error");
 }
