@@ -124,6 +124,6 @@ export async function signInWithOauth(provider:"google" | "github"){
         options:{redirectTo:`${origin}/auth/confirm?next=/dashboard`}
     });
 
-    if(oauthError) redirect('/error');
+    if(oauthError || !data?.url) redirect('/sign-in?error=oauth');
     redirect(data.url);
 }
