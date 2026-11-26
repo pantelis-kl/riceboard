@@ -40,5 +40,9 @@ export async function GET(request: NextRequest) {
   redirect("/sign-up?error=confirm");
 }
 
+if (!code && !token_hash) {
+  redirect("/sign-up?error=confirm");
+}
+
   redirect("/error");
 }
