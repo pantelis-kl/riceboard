@@ -11,8 +11,6 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 //import loading skeleton
 import Skeleton, { SkeletonTheme } from "react-loading-skeleton";
-{
-}
 
 export const metadata: Metadata = {
   title: "Forgot password | Riceboard",
