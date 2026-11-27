@@ -1,9 +1,9 @@
 //import link
-import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
+//import createClient from server
+import { createClient } from "@/lib/supabase/server";
 
 export default async function CtaButtons() {
-  await new Promise(r=>setTimeout(r,2000))
   const supabase = await createClient();
   const {
     data
