@@ -14,13 +14,21 @@ import OAuthButton from "../ui/OAuthButton";
 import SubmitButton from "../ui/SubmitButton";
 import TogglePassword from "../ui/TogglePassword";
 
-export default function SignInForms({ oauthError }: { oauthError?: string }) {
+export default function SignInForms({
+  urlError,
+  requiresDashboardSignIn = false,
+}: {
+  urlError?: string;
+  requiresDashboardSignIn?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const [state, formAction] = useActionState(signIn, { errors: {} });
+
   const activeError =
     state.errors.form ??
-    (oauthError === "oauth"
-      ? "Authentication failed. Please try again."
+    (urlError ? "We couldn't sign you in with that provider. Please try again." : undefined) ??
+    (requiresDashboardSignIn
+      ? "Please sign in to access your dashboard."
       : undefined);
 
   return (
