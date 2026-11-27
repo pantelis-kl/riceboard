@@ -3,15 +3,17 @@ import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
 
 export default async function CtaButtons() {
+  await new Promise(r=>setTimeout(r,2000))
   const supabase = await createClient();
   const {
-    data: { user },
-    error,
-  } = await supabase.auth.getUser();
+    data
+  } = await supabase.auth.getClaims();
+  const claims = data?.claims;
+  const isAuthenticated = Boolean(claims && claims.is_anonymous !== true);
 
   return (
     <div className="flex lg:flex-row flex-col gap-3 items-center">
-      {user ? (
+      {isAuthenticated ? (
         <Link
           href="/dashboard"
           className="inline-flex items-center justify-center gap-2 w-full lg:w-40 xl:w-60 px-5 py-3 rounded-xl bg-(--landing-accent-fill) text-(--landing-on-accent) text-[16px] lg:text-sm xl:text-[16px] font-medium shadow-md hover:opacity-90 transition-all"
