@@ -5,8 +5,6 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 //import types and hooks
 import { Dispatch, SetStateAction, useEffect, useRef, useState } from "react";
-//import components
-import CtaButtons from "./CtaButtons";
 
 type LinksType = {
   href: string;
@@ -16,10 +14,11 @@ type LinksType = {
 type HamburgerMenuProps={
     links:LinksType[],
     active:string | null;
-    setActive: Dispatch<SetStateAction<string | null>>
+    setActive: Dispatch<SetStateAction<string | null>>;
+    cta:React.ReactNode
 }
 
-export default function HamburgerMenu({ links,active,setActive }: HamburgerMenuProps) {
+export default function HamburgerMenu({ links,active,setActive,cta }: HamburgerMenuProps) {
   const [open, setOpen] = useState(false);
   const mouseRef=useRef<HTMLDivElement>(null);
   
@@ -79,7 +78,7 @@ export default function HamburgerMenu({ links,active,setActive }: HamburgerMenuP
         </Link>
       ))}
       <hr className="border-(--border-color) my-1" />
-      <CtaButtons/>
+      {cta}
     </div>
   )}
 </div>

@@ -4,7 +4,6 @@ import Logo from "../ui/Logo";
 import HamburgerMenu from "./HamburgerMenu";
 import NavigationLinks from "./NavigationLinks";
 import Theme from "../ui/Theme";
-import CtaButtons from "./CtaButtons";
 //import hooks
 import { useActiveHref } from "@/hooks/useActiveHref";
 
@@ -17,7 +16,7 @@ const links = [
 
 const hrefs=links.map(l=>l.href);
 
-export default function NavigationBar() {
+export default function NavigationBar({cta}:{cta:React.ReactNode}) {
   
   const [active, setActive] = useActiveHref(hrefs)
 
@@ -30,16 +29,16 @@ export default function NavigationBar() {
       }}
     >
       <Logo />
-      <NavigationLinks links={links} active={active} setActive={setActive} />
+        <NavigationLinks links={links} active={active} setActive={setActive} />
       <div className="lg:flex hidden flex-row gap-4 items-center">
-        <CtaButtons/>
+        {cta}
         <Theme />
       </div>
       <div
       className="lg:hidden flex items-center absolute right-2 gap-0.5 md:gap-1.5"
       >
         <Theme/>
-        <HamburgerMenu links={links} active={active} setActive={setActive} />
+        <HamburgerMenu links={links} active={active} setActive={setActive} cta={cta}/>
       </div>
     </header>
   );
