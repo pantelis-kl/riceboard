@@ -5,7 +5,7 @@ import PrimaryCta from "../ui/PrimaryCta";
 //import link
 import Link from "next/link";
 
-export default function GetStartedSection() {
+export default function GetStartedSection({primaryCta}:{primaryCta:React.ReactNode}) {
   return (
     <section
       id="how-it-works"
@@ -79,7 +79,7 @@ export default function GetStartedSection() {
         })}
       </ol>
       <div className="flex flex-col items-center gap-3 mt-5" data-reveal>
-        <PrimaryCta className="justify-center" />
+        {primaryCta}
         <div className="flex items-center gap-1 text-sm text-(--text-secondary)">
           <p>Already have a link?</p>
           <Link

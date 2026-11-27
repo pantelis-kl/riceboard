@@ -4,9 +4,8 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import SortCards from "./SortCards";
 import Chips from "../ui/Chips";
-import PrimaryCta from "../ui/PrimaryCta";
 
-export default function Hero() {
+export default function Hero({primaryCta}:{primaryCta:React.ReactNode}) {
   const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -90,8 +89,8 @@ export default function Hero() {
             <Chips />
           </div>
 
-          <div data-hero-item>
-            <PrimaryCta className="mt-3" />
+          <div data-hero-item className="w-full">
+            {primaryCta}
           </div>
         </div>
 
