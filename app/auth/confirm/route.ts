@@ -18,6 +18,8 @@ function safeNext(value: string | null) {
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
+  if (searchParams.get("error")) redirect("/sign-in?error=oauth");
+
   const code = searchParams.get("code");
   const token_hash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
