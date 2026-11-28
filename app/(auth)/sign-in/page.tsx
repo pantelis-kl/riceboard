@@ -12,17 +12,22 @@ import Skeleton, { SkeletonTheme } from "react-loading-skeleton";
 async function SignInGate({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; next?: string }>;
 }) {
-  const { error } = await searchParams;
+  const { error, next } = await searchParams;
 
-  return <SignInForms oauthError={error} />;
+  return (
+    <SignInForms
+      urlError={error}
+      requiresDashboardSignIn={next === "/dashboard"}
+    />
+  );
 }
 
 export default function SignIn({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; next?: string }>;
 }) {
   return (
     <div className="w-full max-w-[500px] flex flex-col gap-6 rounded-2xl border border-(--border-color) bg-(--bg-surface) p-6 sm:p-8 shadow-sm">
