@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 const PROTECTED = ["/dashboard", "/reset-password"];
+const AUTH_PAGES = ["/sign-in", "/sign-up", "/forgot-password", "/confirm-email"];
 
 function matches(pathname: string, routes: string[]) {
   return routes.some((p) => pathname === p || pathname.startsWith(p + "/"));
@@ -53,6 +54,17 @@ export async function updateSession(request: NextRequest) {
       url.searchParams.set("next", pathname);
     }
 
+    return redirectWithCookies(url, response);
+  }
+
+  if (
+    matches(pathname, AUTH_PAGES) &&
+    isAuthenticated &&
+    !request.nextUrl.searchParams.has("error")
+  ) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/dashboard";
+    url.search = "";
     return redirectWithCookies(url, response);
   }
 
