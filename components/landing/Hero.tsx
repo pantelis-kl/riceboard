@@ -2,14 +2,16 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import SortCards from "./SortCards";
-import Chips from "../ui/Chips";
+//import components
+import DashboardPreview from "./DashboardPreview";
 
-export default function Hero({primaryCta}:{primaryCta:React.ReactNode}) {
+export default function Hero({ primaryCta }: { primaryCta: React.ReactNode }) {
   const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (reduceMotion || !heroRef.current) return;
 
     const ctx = gsap.context(() => {
@@ -52,7 +54,7 @@ export default function Hero({primaryCta}:{primaryCta:React.ReactNode}) {
   return (
     <section
       ref={heroRef}
-      className="relative flex min-h-[calc(100svh-72px)] w-full flex-col items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_75%_42%,color-mix(in_srgb,var(--accent-primary)_12%,transparent),transparent_31rem)] px-5 py-16 sm:px-8 lg:px-10 lg:py-20 dark:bg-[radial-gradient(circle_at_75%_42%,color-mix(in_srgb,var(--accent-primary)_14%,transparent),transparent_34rem)]"
+      className="relative flex min-h-[calc(100svh-72px)] w-full flex-col items-start justify-start overflow-hidden bg-[radial-gradient(circle_at_75%_42%,color-mix(in_srgb,var(--accent-primary)_12%,transparent),transparent_31rem)] px-5 py-16 sm:px-8 lg:px-10 lg:py-20 dark:bg-[radial-gradient(circle_at_75%_42%,color-mix(in_srgb,var(--accent-primary)_14%,transparent),transparent_34rem)]"
     >
       <div
         aria-hidden="true"
@@ -64,8 +66,8 @@ export default function Hero({primaryCta}:{primaryCta:React.ReactNode}) {
         className="pointer-events-none absolute left-[58%] top-[30%] h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-[color-mix(in_srgb,var(--accent-primary)_22%,transparent)] blur-[90px] dark:bg-[color-mix(in_srgb,var(--accent-primary)_26%,transparent)]"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl grid grid-cols-1 items-center gap-14 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
-        <div className="flex max-w-2xl flex-col items-start gap-6 text-left">
+      <div className="relative z-10 mx-auto w-full max-w-5xl flex flex-col items-start justify-start gap-14 lg:gap-16">
+        <div className="flex max-w-2xl flex-col items-start max-w-3xl gap-6 text-left">
           <h1
             data-hero-item
             className="text-[clamp(3rem,5.8vw,5.75rem)] font-black leading-[0.96] tracking-[-0.065em] text-(--text-primary)"
@@ -82,12 +84,10 @@ export default function Hero({primaryCta}:{primaryCta:React.ReactNode}) {
             data-hero-item
             className="max-w-xl text-base leading-7 text-(--text-secondary) sm:text-lg"
           >
-           Turn messy feature lists into a clear roadmap. Score together with RICE while AI highlights where your team aligns—and what to ship first.
+            Turn messy feature lists into a clear roadmap. Score together with
+            RICE while AI highlights where your team aligns—and what to ship
+            first.
           </p>
-
-          <div data-hero-item>
-            <Chips />
-          </div>
 
           <div data-hero-item className="w-full">
             {primaryCta}
@@ -96,17 +96,13 @@ export default function Hero({primaryCta}:{primaryCta:React.ReactNode}) {
 
         <div
           data-hero-stage
-          className="relative mx-auto w-full max-w-[680px] [transform:perspective(1200px)_rotateY(-2deg)]"
+          className="relative mx-auto w-full max-w-5xl antialiased transform-gpu md:[transform:perspective(1200px)_rotateY(-2deg)]"
         >
-          <div className="absolute inset-10 rounded-[2rem] bg-[color-mix(in_srgb,var(--accent-primary)_24%,transparent)] blur-[55px]" />
-          <div className="relative rounded-[1.5rem] border border-(--border-color)/70 bg-(--bg-surface)/88 p-3 shadow-2xl backdrop-blur-xl sm:p-5">
-            <div className="mb-4 flex items-center justify-between px-1">
-              <span className="rounded-full border border-(--border-color) px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-(--text-secondary)">
-                Live session
-              </span>
-            </div>
-            <SortCards />
-          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-6 sm:inset-10 rounded-[2rem] bg-[color-mix(in_srgb,var(--accent-primary)_24%,transparent)] blur-[55px]"
+          />
+            <DashboardPreview />
         </div>
       </div>
     </section>

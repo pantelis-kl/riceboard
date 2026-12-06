@@ -1,0 +1,41 @@
+//import icons
+import { Lock, ChevronDown } from "lucide-react";
+
+export default function DashboardPreview() {
+  return (
+    <div className="relative w-full overflow-hidden rounded-2xl border border-(--border-color) bg-(--bg-surface) text-left shadow-[0_24px_70px_-15px_rgba(23,32,30,0.12)] dark:shadow-[0_24px_80px_-15px_rgba(0,0,0,0.75)]">
+      <div className="relative flex h-11 justify-center w-full items-center border-b border-(--border-color) bg-(--bg-primary)/70 px-4">
+        <div className="flex items-center gap-1.5 rounded-lg border border-(--border-color) bg-(--bg-surface) px-3.5 py-1 text-xs font-medium tracking-tight shadow-2xs">
+          <Lock className="size-3 shrink-0 text-green-600 dark:text-green-600" />
+          <p className="select-all font-mono text-[11.5px]">
+            <span className="text-(--text-secondary)">https://</span>
+            <span className="text-(--text-primary)">
+              riceboard.app/dashboard
+            </span>
+          </p>
+        </div>
+      </div>
+      <div className="flex flex-col gap-5 w-full px-3 py-5 md:p-5">
+        <div className="flex flex-col gap-3">
+            <div className="w-full flex justify-between items-center gap-2">
+          <h2 className="text-lg font-semibold tracking-tight text-(--text-primary)">
+            Welcome back, John
+          </h2>
+          <span className="rounded-lg bg-(--accent-primary) px-2.5 md:px-3 py-1.5 text-xs sm:text-sm font-medium text-(--bg-surface) whitespace-nowrap">
+            + New Session
+          </span>
+        </div>
+        <div className="flex items-center justify-between gap-2">
+          <span className="rounded-lg text-xs flex gap-1.5 items-center w-fit border border-[color-mix(in_srgb,var(--text-secondary)_35%,var(--border-color))] bg-(--bg-primary)/70 px-2.5 py-1 font-medium text-(--text-secondary) shadow-2xs">
+            Last 30 days
+            <ChevronDown className="size-3.5 shrink-0" />
+          </span>
+        </div>
+        </div>
+       <div className="flex flex-col gap-3">
+         <h2 className="text-lg font-semibold tracking-tight text-(--text-primary)">Overview</h2>
+       </div>
+      </div>
+    </div>
+  );
+}
