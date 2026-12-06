@@ -1,12 +1,16 @@
 //import icons
 import { Lock, ChevronDown } from "lucide-react";
+//import components
+import StatCards from "../ui/StatCards";
+//import data
+import { cards } from "@/data/dashboard";
 
 export default function DashboardPreview() {
   return (
-    <div className="relative w-full overflow-hidden rounded-2xl border border-(--border-color) bg-(--bg-surface) text-left shadow-[0_24px_70px_-15px_rgba(23,32,30,0.12)] dark:shadow-[0_24px_80px_-15px_rgba(0,0,0,0.75)]">
+    <div className="relative w-full overflow-hidden rounded-3xl border border-[color-mix(in_srgb,var(--border-color)_82%,var(--accent-primary))] bg-[linear-gradient(145deg,color-mix(in_srgb,var(--accent-primary)_4%,transparent),transparent_38%),var(--bg-surface)] text-left shadow-[0_28px_80px_-48px_color-mix(in_srgb,var(--accent-primary)_28%,transparent)] backdrop-blur-xl">
       <div className="relative flex h-11 justify-center w-full items-center border-b border-(--border-color) bg-(--bg-primary)/70 px-4">
         <div className="flex items-center gap-1.5 rounded-lg border border-(--border-color) bg-(--bg-surface) px-3.5 py-1 text-xs font-medium tracking-tight shadow-2xs">
-          <Lock className="size-3 shrink-0 text-green-600 dark:text-green-600" />
+          <Lock className="size-3 shrink-0 text-green-600 dark:text-green-400" />
           <p className="select-all font-mono text-[11.5px]">
             <span className="text-(--text-secondary)">https://</span>
             <span className="text-(--text-primary)">
@@ -26,7 +30,7 @@ export default function DashboardPreview() {
           </span>
         </div>
         <div className="flex items-center justify-between gap-2">
-          <span className="rounded-lg text-xs flex gap-1.5 items-center w-fit border border-[color-mix(in_srgb,var(--text-secondary)_35%,var(--border-color))] bg-(--bg-primary)/70 px-2.5 py-1 font-medium text-(--text-secondary) shadow-2xs">
+          <span className="rounded-lg text-xs flex gap-1.5 items-center w-fit border border-(--border-color) bg-(--bg-primary)/60 px-2.5 py-1 font-medium text-(--text-secondary) shadow-2xs">
             Last 30 days
             <ChevronDown className="size-3.5 shrink-0" />
           </span>
@@ -34,6 +38,7 @@ export default function DashboardPreview() {
         </div>
        <div className="flex flex-col gap-3">
          <h2 className="text-lg font-semibold tracking-tight text-(--text-primary)">Overview</h2>
+         <StatCards data={cards}/>
        </div>
       </div>
     </div>
