@@ -1,5 +1,5 @@
 //import from area chart props
-import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
+import { Area, AreaChart, CartesianGrid, Tooltip, XAxis, YAxis } from "recharts";
 //import data type
 import { ChartData } from "@/data/dashboard";
 
@@ -80,6 +80,46 @@ export default function AlignmentChart({
         domain={[50, 100]}
         tick={{ fontSize: 11, fill: "var(--text-secondary)", opacity: 0.75 }}
         tickFormatter={(v) => `${v}%`}
+      />
+      <Tooltip
+        cursor={{
+          stroke: "color-mix(in srgb, var(--text-secondary) 28%, transparent)",
+          strokeWidth: 1,
+          strokeDasharray: "3 3",
+        }}
+        content={({ active, payload }) => {
+          if (!active || !payload?.length) return null;
+          const p = payload[0].payload as ChartData;
+
+          return (
+            <div className="min-w-36 rounded-xl border border-[color-mix(in_srgb,var(--border-color)_85%,var(--accent-primary))] bg-(--bg-surface)/95 p-2.5 text-xs shadow-[0_12px_32px_-8px_rgba(0,0,0,0.28)] backdrop-blur-md">
+              <p className="border-b border-(--border-color) pb-1.5 text-[11px] font-medium tracking-tight text-(--text-secondary)">
+                {p.date} {month}
+              </p>
+              <div className="mt-1.5 flex flex-col gap-1.5">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="inline-flex items-center gap-1.5 text-(--text-secondary)">
+                    <span className="h-0.5 w-3 rounded-full bg-(--accent-primary)" />
+                    Features
+                  </span>
+                  <span className="font-semibold tabular-nums text-(--text-primary)">
+                    {p.features}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-4">
+                  <span className="inline-flex items-center gap-1.5 text-(--text-secondary)">
+                    <span className="w-3 border-t-2 border-dashed border-[#3b82f6]" />
+                    Alignment
+                  </span>
+                  <span className="font-semibold tabular-nums text-(--text-primary)">
+                    {p.alignment}%
+                  </span>
+                </div>
+              </div>
+            </div>
+          );
+        }}
       />
       <Area
         dataKey="features"
