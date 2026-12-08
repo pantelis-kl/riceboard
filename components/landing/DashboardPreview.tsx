@@ -60,11 +60,23 @@ export default function DashboardPreview() {
         </div>
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-2.5 sm:gap-3 w-full p-3 sm:p-3.5">
-        <div className="flex flex-col gap-3 rounded-xl border border-(--border-color) bg-(--bg-primary)/60 p-2">
-          <h3 className="text-sm md:text-lg font-semibold tracking-tight text-(--text-primary)">
-            Prioritized and aligned
-          </h3>
-          <AlignmentChart data={chartData} month={month}/>
+        <div className="flex flex-col gap-5 rounded-xl border border-(--border-color) bg-(--bg-primary)/60 p-3">
+          <div className="flex flex-col gap-1.5">
+            <h3 className="text-sm md:text-lg font-semibold tracking-tight text-(--text-primary)">
+              Prioritized and aligned
+            </h3>
+            <div className="flex gap-2">
+              <span className="flex items-center gap-1.5 text-xs text-(--text-secondary)">
+                <span className="h-0.5 w-5 rounded-full bg-(--accent-primary)" />
+                Features
+              </span>
+              <span className="flex items-center gap-1.5 text-xs text-(--text-secondary)">
+              <span className="w-5 border-t-2 border-dashed border-[#3b82f6]" />
+                Alignment
+              </span>
+            </div>
+          </div>
+          <AlignmentChart data={chartData} month={month} />
         </div>
       </div>
     </div>
