@@ -1,4 +1,5 @@
 
+
 export type CardId =
   | "quick-wins"
   | "team-alignment"
@@ -44,16 +45,18 @@ export const cards: StatCard[] = [
   },
 ];
 
-export type ChatrtData={
+export type ChartData={
   date:string,
   features:number,
   alignment:number
 }
 
-export const chartData:ChatrtData[]=[
-  { date: "Nov 02", features: 12,  alignment: 62 },
-  { date: "Nov 09", features: 41,  alignment: 71 },
-  { date: "Nov 16", features: 83,  alignment: 79 },
-  { date: "Nov 23", features: 118, alignment: 86 },
-  { date: "Nov 30", features: 148, alignment: 91 },
-]
+export function getChartData(lastDay: number): ChartData[] {
+  return [
+   { date: "02", features: 12,  alignment: 60 },
+{ date: "09", features: 41,  alignment: 69 },
+{ date: "16", features: 83,  alignment: 77 },
+{ date: "23", features: 118, alignment: 84 },
+{ date: String(lastDay), features: 148, alignment: 91 },
+  ];
+}
