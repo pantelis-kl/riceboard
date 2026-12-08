@@ -116,7 +116,7 @@ export default function PrioritizeScatter({
           height: "40vh",
           aspectRatio: 1.618,
         }}
-        margin={{ top: 5, right: 20, bottom: 10, left: 5 }}
+        margin={{ top: 5, right:5, bottom: 10, left: 5 }}
       >
         <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.15} />
         <XAxis
@@ -125,6 +125,8 @@ export default function PrioritizeScatter({
           name="effort"
           domain={[0, 10]}
           ticks={[0, 5, 10]}
+          axisLine={false}
+          tickLine={false}
           tick={{ fontSize: 12, fill: "var(--text-secondary)", opacity: 0.6 }}
           stroke="var(--border-color)"
           label={{
@@ -144,6 +146,8 @@ export default function PrioritizeScatter({
           tick={{ fontSize: 12, fill: "var(--text-secondary)", opacity: 0.6 }}
           stroke="var(--border-color)"
           fill="var(--text-secondary)"
+          axisLine={false}
+          tickLine={false}
           label={{
             value: "Impact",
             angle: -90,
