@@ -100,7 +100,7 @@ export default function Hero({ primaryCta }: { primaryCta: React.ReactNode }) {
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-6 sm:inset-10 rounded-[2rem] bg-[color-mix(in_srgb,var(--accent-primary)_24%,transparent)] blur-[55px]"
+            className="pointer-events-none absolute inset-6 sm:inset-10 rounded-[2rem] blur-[55px]"
           />
             <DashboardPreview />
         </div>
