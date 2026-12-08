@@ -1,3 +1,4 @@
+"use client";
 //import from area chart props
 import { Area, AreaChart, CartesianGrid, Tooltip, XAxis, YAxis } from "recharts";
 //import data type
@@ -17,9 +18,10 @@ export default function AlignmentChart({
       style={{
         width: "100%",
         height: "35vh",
-        aspectRatio: 1.618,
       }}
       margin={{ right: 10, left: 5, top: 5, bottom: 10 }}
+      role="img"
+      aria-label="Features prioritized and team alignment over the month"
     >
       <CartesianGrid
         vertical={false}
@@ -99,7 +101,7 @@ export default function AlignmentChart({
               <div className="mt-1.5 flex flex-col gap-1.5">
                 <div className="flex items-center justify-between gap-4">
                   <span className="inline-flex items-center gap-1.5 text-(--text-secondary)">
-                    <span className="h-0.5 w-3 rounded-full bg-(--accent-primary)" />
+                    <span className="h-0.5 w-5 rounded-full bg-(--accent-primary)" />
                     Features
                   </span>
                   <span className="font-semibold tabular-nums text-(--text-primary)">
@@ -109,7 +111,7 @@ export default function AlignmentChart({
 
                 <div className="flex items-center justify-between gap-4">
                   <span className="inline-flex items-center gap-1.5 text-(--text-secondary)">
-                    <span className="w-3 border-t-2 border-dashed border-[#3b82f6]" />
+                    <span className="w-5 border-t-2 border-dashed border-(--chart-aligned)" />
                     Alignment
                   </span>
                   <span className="font-semibold tabular-nums text-(--text-primary)">
@@ -134,7 +136,7 @@ export default function AlignmentChart({
         yAxisId="right"
         type="monotone"
         fill="none"
-        stroke="#3b82f6"
+        stroke="var(--chart-aligned)"
         strokeDasharray="5 4"
         strokeWidth={2}
       />
