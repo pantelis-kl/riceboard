@@ -71,7 +71,7 @@ export default function DashboardPreview() {
                 Features
               </span>
               <span className="flex items-center gap-1.5 text-xs text-(--text-secondary)">
-              <span className="w-5 border-t-2 border-dashed border-[#3b82f6]" />
+              <span className="w-5 border-t-2 border-dashed border-(--chart-aligned)" />
                 Alignment
               </span>
             </div>
