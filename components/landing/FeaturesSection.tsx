@@ -81,13 +81,13 @@ export default function FeaturesSection() {
         </p>
       </div>
       <div
-        className="grid w-full max-w-6xl grid-cols-1 gap-6 rounded-3xl border border-[color-mix(in_srgb,var(--border-color)_82%,var(--accent-primary))] bg-[linear-gradient(145deg,color-mix(in_srgb,var(--accent-primary)_4%,transparent),transparent_38%),var(--bg-surface)] p-3 text-3xl p-3 shadow-[0_28px_80px_-48px_color-mix(in_srgb,var(--accent-primary)_28%,transparent)] backdrop-blur-xl sm:p-5 lg:h-[44rem] lg:grid-cols-[0.72fr_1.28fr] lg:gap-8 lg:p-7"
+        className="grid w-full max-w-6xl grid-cols-1 gap-6 rounded-3xl border border-[color-mix(in_srgb,var(--border-color)_82%,var(--accent-primary))] bg-[linear-gradient(145deg,color-mix(in_srgb,var(--accent-primary)_4%,transparent),transparent_38%),var(--bg-surface)] text-3xl p-3 shadow-[0_28px_80px_-48px_color-mix(in_srgb,var(--accent-primary)_28%,transparent)] backdrop-blur-xl sm:p-5 lg:h-[44rem] lg:grid-cols-[0.72fr_1.28fr] lg:gap-8 lg:p-7"
         data-reveal
       >
         <div
           data-lenis-prevent
           ref={featureListRef}
-          className="flex w-full flex-row gap-1 md:gap-4 justify-center lg:gap-1 self-center overflow-x-auto border-b border-(--border-color) mask-[linear-gradient(to_right,#000_85%,transparent)] scrollbar-none lg:h-full lg:self-stretch lg:grid lg:grid-rows-6 lg:overflow-y-auto lg:mask-none lg:border-b-0 lg:border-r lg:pr-5"
+          className="flex w-full flex-row gap-1 md:gap-4 justify-start md:justify-center lg:gap-1 self-center overflow-x-auto border-b border-(--border-color) mask-[linear-gradient(to_right,#000_85%,transparent)] scrollbar-none lg:h-full lg:self-stretch lg:grid lg:grid-rows-6 lg:overflow-y-auto lg:mask-none lg:border-b-0 lg:border-r lg:pr-5"
         >
           {features.map((f) => (
             <button
