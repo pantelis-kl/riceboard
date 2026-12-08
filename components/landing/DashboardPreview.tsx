@@ -1,12 +1,27 @@
+"use client";
 //import icons
 import { Lock, ChevronDown } from "lucide-react";
 //import components
 import StatCards from "../ui/StatCards";
-//import data
-import { cards, chartData } from "@/data/dashboard";
 import AlignmentChart from "./AlignmentChart";
+//import data
+import { cards, getChartData } from "@/data/dashboard";
+//import hooks
+import { useState, useEffect } from "react";
 
 export default function DashboardPreview() {
+
+    const [lastDay, setLastDay] = useState(30);
+    const [month,setMonth]=useState("")
+
+  useEffect(() => {
+    const date = new Date();
+    setLastDay(new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate());
+    setMonth(date.toLocaleString('en-US',{month:'long'}))
+  }, []);
+
+  const chartData = getChartData(lastDay);
+
   return (
     <div className="relative w-full overflow-hidden rounded-3xl border border-[color-mix(in_srgb,var(--border-color)_82%,var(--accent-primary))] bg-[linear-gradient(145deg,color-mix(in_srgb,var(--accent-primary)_4%,transparent),transparent_38%),var(--bg-surface)] text-left shadow-[0_28px_80px_-48px_color-mix(in_srgb,var(--accent-primary)_28%,transparent)] backdrop-blur-xl">
       <div className="relative flex h-11 justify-center w-full items-center border-b border-(--border-color) bg-(--bg-primary)/70 px-4">
@@ -45,11 +60,11 @@ export default function DashboardPreview() {
         </div>
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-2.5 sm:gap-3 w-full p-3 sm:p-3.5">
-        <div className="flex flex-col gap-3 rounded-xl border border-(--border-color) bg-(--bg-primary)/60 p-3 sm:p-4">
+        <div className="flex flex-col gap-3 rounded-xl border border-(--border-color) bg-(--bg-primary)/60 p-2">
           <h3 className="text-sm md:text-lg font-semibold tracking-tight text-(--text-primary)">
             Prioritized and aligned
           </h3>
-          <AlignmentChart data={chartData} />
+          <AlignmentChart data={chartData} month={month}/>
         </div>
       </div>
     </div>
