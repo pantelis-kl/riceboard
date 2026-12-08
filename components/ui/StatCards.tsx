@@ -6,7 +6,7 @@ import { TrendingDown, TrendingUp } from "lucide-react";
 export default function StatCards({ data }: { data: StatCard[] }) {
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 w-full">
-      {data.map((d, index) => {
+      {data.map((d) => {
         const isGood = d.trend === "up-good" || d.trend === "down-good";
         return (
           <div
