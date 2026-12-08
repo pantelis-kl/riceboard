@@ -3,7 +3,8 @@ import { Lock, ChevronDown } from "lucide-react";
 //import components
 import StatCards from "../ui/StatCards";
 //import data
-import { cards } from "@/data/dashboard";
+import { cards, chartData } from "@/data/dashboard";
+import AlignmentChart from "./AlignmentChart";
 
 export default function DashboardPreview() {
   return (
@@ -21,25 +22,35 @@ export default function DashboardPreview() {
       </div>
       <div className="flex flex-col gap-5 w-full px-3 py-5 md:p-5">
         <div className="flex flex-col gap-3">
-            <div className="w-full flex justify-between items-center gap-2">
+          <div className="w-full flex justify-between items-center gap-2">
+            <h2 className="text-lg font-semibold tracking-tight text-(--text-primary)">
+              Welcome back, John
+            </h2>
+            <span className="rounded-lg bg-(--accent-primary) px-2.5 md:px-3 py-1.5 text-xs sm:text-sm font-medium text-(--bg-surface) whitespace-nowrap">
+              + New Session
+            </span>
+          </div>
+          <div className="flex items-center justify-between gap-2">
+            <span className="rounded-lg text-xs flex gap-1.5 items-center w-fit border border-(--border-color) bg-(--bg-primary)/60 px-2.5 py-1 font-medium text-(--text-secondary) shadow-2xs">
+              Last 30 days
+              <ChevronDown className="size-3.5 shrink-0" />
+            </span>
+          </div>
+        </div>
+        <div className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold tracking-tight text-(--text-primary)">
-            Welcome back, John
+            Overview
           </h2>
-          <span className="rounded-lg bg-(--accent-primary) px-2.5 md:px-3 py-1.5 text-xs sm:text-sm font-medium text-(--bg-surface) whitespace-nowrap">
-            + New Session
-          </span>
+          <StatCards data={cards} />
         </div>
-        <div className="flex items-center justify-between gap-2">
-          <span className="rounded-lg text-xs flex gap-1.5 items-center w-fit border border-(--border-color) bg-(--bg-primary)/60 px-2.5 py-1 font-medium text-(--text-secondary) shadow-2xs">
-            Last 30 days
-            <ChevronDown className="size-3.5 shrink-0" />
-          </span>
+      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-2.5 sm:gap-3 w-full p-3 sm:p-3.5">
+        <div className="flex flex-col gap-3 rounded-xl border border-(--border-color) bg-(--bg-primary)/60 p-3 sm:p-4">
+          <h3 className="text-sm md:text-lg font-semibold tracking-tight text-(--text-primary)">
+            Prioritized and aligned
+          </h3>
+          <AlignmentChart data={chartData} />
         </div>
-        </div>
-       <div className="flex flex-col gap-3">
-         <h2 className="text-lg font-semibold tracking-tight text-(--text-primary)">Overview</h2>
-         <StatCards data={cards}/>
-       </div>
       </div>
     </div>
   );
