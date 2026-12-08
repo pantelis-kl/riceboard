@@ -19,7 +19,7 @@ export const cards: StatCard[] = [
     title: "Quick wins",
     value:'17',
     hint: "of 50 features",
-    trend: "up-good",
+    trend: "none",
   },
   {
     id: "team-alignment",
@@ -43,3 +43,17 @@ export const cards: StatCard[] = [
     trend: "down-good",
   },
 ];
+
+export type ChatrtData={
+  date:string,
+  features:number,
+  alignment:number
+}
+
+export const chartData:ChatrtData[]=[
+  { date: "Nov 02", features: 12,  alignment: 62 },
+  { date: "Nov 09", features: 41,  alignment: 71 },
+  { date: "Nov 16", features: 83,  alignment: 79 },
+  { date: "Nov 23", features: 118, alignment: 86 },
+  { date: "Nov 30", features: 148, alignment: 91 },
+]
