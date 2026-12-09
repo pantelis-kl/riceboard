@@ -15,32 +15,30 @@ type LinksProps = {
   name: string;
 };
 
-export default function NavigationLinks({
-  links,
-  active,
-  setActive,
-}: NavigationLinksProps) {
+export default function NavigationLinks({ links, active, setActive }: NavigationLinksProps) {
   return (
-    <div className="hidden lg:flex p-2 flex-row gap-8 text-sm xl:text-[16px] font-medium">
-      {links.map((link) => (
-        <Link
-          key={link.href}
-          href={link.href}
-          onClick={() => setActive(link.href)}
-          className={`relative py-1 transition-colors duration-200 ${
-            active === link.href
-              ? "text-(--text-primary) font-semibold"
-              : "text-(--text-secondary) hover:text-(--text-primary)"
-          } group`}
-        >
-          {link.name}
-          <span
-            className={`absolute bottom-0 left-0 h-0.5 bg-(--accent-primary) transition-all duration-300 ease-out ${
-              active === link.href ? "w-full" : "w-0 group-hover:w-full"
+    <nav
+      aria-label="Landing page"
+      className="hidden items-center gap-1 rounded-full border border-(--border-navbar) bg-(--bg-navbar) p-1 shadow-sm backdrop-blur-xl lg:flex"
+    >
+      {links.map((link) => {
+        const isActive = active === link.href;
+        return (
+          <Link
+            key={link.href}
+            href={link.href}
+            onClick={() => setActive(link.href)}
+            aria-current={isActive ? "page" : undefined}
+            className={`rounded-full px-4 xl:px-7 py-2.5 text-sm font-medium transition-colors duration-200 xl:text-[15px] ${
+              isActive
+                ? "bg-(--accent-primary)/12 text-(--accent-primary) font-semibold ring-1 ring-(--accent-primary)/25"
+                : "text-(--text-secondary) hover:bg-(--bg-surface)/60 hover:text-(--text-primary)"
             }`}
-          />
-        </Link>
-      ))}
-    </div>
+          >
+            {link.name}
+          </Link>
+        );
+      })}
+    </nav>
   );
 }
