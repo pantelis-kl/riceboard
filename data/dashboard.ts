@@ -60,3 +60,24 @@ export function getChartData(lastDay: number): ChartData[] {
 { date: String(lastDay), features: 148, alignment: 91 },
   ];
 }
+
+export type Quadrant = "Quick win" | "Major";
+
+export type Priority = {
+  id: string;
+  feature: string;
+  reach: number;
+  impact: 0.25 | 0.5 | 1 | 2 | 2.5 | 3;
+  confidence: number;
+  effort: number;
+  quadrant: Quadrant;
+  voting:boolean;
+  votes:number;
+};
+
+export const priorities: Priority[] = [
+  { id: "email",  feature: "Email reminders",  reach: 1200, impact: 2.5, confidence: 80,  effort: 0.5, quadrant: "Quick win", voting:false, votes: 17 },
+  { id: "csv",    feature: "CSV bulk export",  reach: 1300,  impact: 2, confidence: 100, effort: 1,   quadrant: "Quick win" , voting:true, votes: 11 },
+  { id: "mobile", feature: "Mobile app",       reach: 2500, impact: 3, confidence: 60,  effort: 7,   quadrant: "Major" , voting:false, votes: 15 },
+  { id: "sso",    feature: "SSO login (SAML)", reach: 300,  impact: 3, confidence: 80,  effort: 4,   quadrant: "Major" , voting:true, votes: 7 },
+];
