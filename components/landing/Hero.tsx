@@ -66,8 +66,8 @@ export default function Hero({ primaryCta }: { primaryCta: React.ReactNode }) {
         className="pointer-events-none absolute left-[58%] top-[30%] h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-[color-mix(in_srgb,var(--accent-primary)_22%,transparent)] blur-[90px] dark:bg-[color-mix(in_srgb,var(--accent-primary)_26%,transparent)]"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-5xl flex flex-col items-start justify-start gap-14 lg:gap-16">
-        <div className="flex max-w-2xl flex-col items-start max-w-3xl gap-6 text-left">
+      <div className="relative z-10 mx-auto w-full max-w-6xl flex flex-col items-start justify-start gap-14 lg:gap-16">
+        <div className="flex flex-col items-start max-w-3xl gap-6 text-left">
           <h1
             data-hero-item
             className="text-[clamp(3rem,5.8vw,5.75rem)] font-black leading-[0.96] tracking-[-0.065em] text-(--text-primary)"
@@ -96,7 +96,7 @@ export default function Hero({ primaryCta }: { primaryCta: React.ReactNode }) {
 
         <div
           data-hero-stage
-          className="relative mx-auto w-full max-w-5xl antialiased transform-gpu md:[transform:perspective(1200px)_rotateY(-2deg)]"
+          className="relative mx-auto w-full max-w-6xl antialiased transform-gpu md:[transform:perspective(1200px)_rotateY(-2deg)]"
         >
           <div
             aria-hidden="true"
