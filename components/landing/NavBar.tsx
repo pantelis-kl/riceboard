@@ -22,11 +22,7 @@ export default function NavigationBar({cta}:{cta:React.ReactNode}) {
 
   return (
     <header
-      className="flex items-center justify-between w-full backdrop-blur-md p-3 lg:p-4 sticky top-0 z-50 border-b"
-      style={{
-        backgroundColor: "var(--bg-navbar)",
-        borderColor: "var(--border-navbar)",
-      }}
+      className="flex items-center justify-between w-full p-3 lg:p-4 sticky top-0 z-50"
     >
       <Logo />
         <NavigationLinks links={links} active={active} setActive={setActive} />
