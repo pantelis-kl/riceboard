@@ -3,9 +3,9 @@
 @layer base {
   :root {
     --bg-primary: #f7faf9;
-    --bg-navbar: #ffffffb8;
+    --bg-navbar: #fffffff0;
     --bg-surface: #ffffff;
-    --border-navbar: #e1e9e6;
+    --border-navbar: #e2e8f0;
     --border-color: #e2eae7;
     --text-primary: #17201e;
     --text-secondary: #64716d;
