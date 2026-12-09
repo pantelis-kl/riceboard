@@ -53,7 +53,7 @@ export default function HamburgerMenu({ links,active,setActive,cta }: HamburgerM
   </button>
   {open && (
     <div 
-      className="flex flex-col gap-2 absolute bg-(--bg-surface) border-(--border-navbar) border text-[16px] top-full right-4 mt-2 w-72 md:w-96 max-w-[calc(100vw-2rem)] rounded-2xl p-4 shadow-xl backdrop-blur-xl z-50"
+      className="flex flex-col gap-2 absolute bg-(--bg-navbar) border-(--border-navbar) border text-[16px] top-full right-4 mt-2 w-72 md:w-96 max-w-[calc(100vw-2rem)] rounded-2xl p-4 shadow-xl backdrop-blur-xl z-50"
     >
       {links.map(link => (
         <Link
