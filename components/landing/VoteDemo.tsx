@@ -8,6 +8,8 @@ import RiceResults from "./RiceResults";
 import RiceRange from "./RiceRange";
 //import demo data
 import { demoData } from "@/data/vote";
+//import utils
+import { getRice } from "@/utils/getRice";
 
 export default function VoteDemo() {
   const [activeFeature, setActiveFeature] = useState(0);
@@ -15,7 +17,7 @@ export default function VoteDemo() {
   const selectedFeature=updatedData[activeFeature];
   const [finalRice,setFinalRice]=useState<{feature:string,rice:number}[]>([]);
   const [confirm,setConfirm]=useState(false);
-  const rice=Number(Math.round((selectedFeature.reach*selectedFeature.impact*(selectedFeature.confidence)/100)/selectedFeature.effort));
+  const rice=getRice(selectedFeature.reach,selectedFeature.impact,selectedFeature.confidence,selectedFeature.effort);
   const isLast=activeFeature===updatedData.length-1;
   const isFirst=activeFeature===0
   const ranking = [...finalRice].sort((a, b) => b.rice - a.rice);
