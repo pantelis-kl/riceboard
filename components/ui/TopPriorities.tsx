@@ -4,6 +4,7 @@ import type { Priority } from "@/data/dashboard";
 import { getRice } from "@/utils/getRice";
 
 export default function TopPriorities({ data }: { data: Priority[] }) {
+  if (!data?.length) return null;
   const maxRice = Math.max(
     0,
     ...data.map((item) =>
